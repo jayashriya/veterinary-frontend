@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare Veterinary Hospital - Comprehensive Animal Healthcare</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #3a7ca5;
+            --secondary-color: #81b29a;
+            --accent-color: #f2cc8f;
+            --dark-color: #3d405b;
+            --light-color: #f4f1de;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Search Bar Styles */
+        .search-container {
+            position: relative;
+            margin-left: 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .search-select {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            margin-right: 0.5rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .search-select option {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            width: 150px;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-btn {
+            background: var(--accent-color);
+            border: none;
+            color: var(--dark-color);
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: #e8b97d;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(58, 124, 165, 0.7), rgba(129, 178, 154, 0.7)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/92ab6830-ac2b-4f23-a449-e6c8cd048aea.png');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #e8b97d;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 0;
+            background: var(--light-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Team Section */
+        .team {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 5px solid var(--secondary-color);
+        }
+
+        /* Emergency Section */
+        .emergency {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f28a5d, #ec8b67);
+            color: white;
+            text-align: center;
+        }
+
+        .emergency h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-btn {
+            background: white;
+            color: #ce9797;
+            margin-top: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background: var(--light-color);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* Search Results Section */
+        .search-results {
+            padding: 2rem 0;
+            background: var(--light-color);
+            display: none;
+        }
+
+        .search-results.visible {
+            display: block;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .result-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .search-container {
+                order: 3;
+                width: 100%;
+                margin: 1rem 0 0 0;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .search-input {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .search-container {
+                order: 0;
+                width: auto;
+                margin: 1rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .team-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/687662c7-aaf9-4608-9c57-ab5fd09e04de.png" alt="PetCare Veterinary Hospital logo featuring a stylized paw print with medical cross" onerror="this.style.display='none'">
+                <span>PetCare Veterinary</span>
+            </div>
+            <nav>
+                <ul>
+                    
+                    <li>
+                        <div class="search-container">
+                            <div class="search-box">
+                                <select class="search-select" id="animalType">
+                                    <option value="">All Animals</option>
+                                    <option value="dog">🐕 Dog</option>
+                                    <option value="cat">🐱 Cat</option>
+                                    <option value="cow">🐄 Cow</option>
+                                    <option value="parrots">🦜 Parrots</option>
+                                </select>
+                                <input type="text" class="search-input" id="searchQuery" placeholder="Search services,hospital,doctors..." onkeypress="handleSearchKeypress(event)">
+                                <button class="search-btn" onclick="performSearch()">🔍</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Compassionate Care for Your Beloved Pets</h1>
+            <p>24/7 emergency services, advanced diagnostics, and loving care for all your furry family members</p>
+            <a href="#contact" class="btn">Schedule Appointment</a>
+        </div>
+    </section>
+
+    <!-- Search Results Section -->
+    <section class="search-results" id="searchResults">
+        <div class="container">
+            <h2 class="section-title">Search Results</h2>
+            <div class="results-grid" id="resultsContainer">
+                <!-- Search results will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card animate" data-animal="dog cat cow parrots">
+                    <div class="service-icon">🐾</div>
+                    <h3>Wellness Exams</h3>
+                    <p>Comprehensive health check-ups and preventive care to keep your pet healthy and happy.</p>
+                </div>
+                <div class="service-card animate" data-animal="dog cat">
+                    <div class="service-icon">💉</div>
+                    <h3>Vaccinations</h3>
+                    <p>Complete vaccination protocols tailored to your pet's specific needs and lifestyle.</p>
+                </div>
+                <div class="service-card animate" data-animal="dog cat cow parrots">
+                    <div class="service-icon">🔬</div>
+                    <h3>Diagnostics</h3>
+                    <p>State-of-the-art laboratory testing and digital imaging for accurate diagnosis.</p>
+                </div>
+                <div class="service-card animate" data-animal="dog cat">
+                    <div class="service-icon">🦷</div>
+                    <h3>Dental Care</h3>
+                    <p>Professional dental cleaning, extractions, and oral health maintenance.</p>
+                </div>
+                <div class="service-card animate" data-animal="dog cat cow">
+                    <div class="service-icon">🏥</div>
+                    <h3>Surgery</h3>
+                    <p>Advanced surgical procedures performed in our modern operating theater.</p>
+                </div>
+                <div class="service-card animate" data-animal="dog cat cow parrots">
+                    <div class="service-icon">🚑</div>
+                    <h3>Emergency Care</h3>
+                    <p>24/7 emergency services for urgent medical situations and critical care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About PetCare Veterinary</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Your Trusted Partner in Pet Health</h3>
+                    <p>At PetCare Veterinary Hospital, we've been serving the community since 2005 with compassionate, comprehensive veterinary care. Our state-of-the-art facility is equipped with the latest medical technology to provide the best possible care for your beloved pets.</p>
+                    <p>Our team of experienced veterinarians and certified technicians are dedicated to maintaining the highest standards of veterinary medicine while treating every patient with the love and attention they deserve.</p>
+                    <ul>
+                        <li>AAHA Accredited Facility</li>
+                        <li>24/7 Emergency Services</li>
+                        <li>Advanced Surgical Suite</li>
+                        <li>Digital Radiology & Ultrasound</li>
+                        <li>In-house Laboratory</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ededfad7-7a51-4413-a474-9c3659ee8da4.png" alt="Modern veterinary clinic interior with examination tables, medical equipment, and friendly staff attending to animals" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <h2 class="section-title">Meet Our Veterinary Team</h2>
+            <div class="team-grid">
+                <div class="team-member animate">
+                    <img src="C:\Users\Student\Downloads\dr k sewnthil.webp" alt=" " onerror="this.style.display='none'">
+                    <h3>Dr. K. Senthil Kumar</h3>
+                    <p>M.V.Sc., Ph.D. in Veterinary Microbiology </p>
+                    <p></p>
+                </div>
+                <div class="team-member animate">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a6048319-b188-443c-9ce3-6f99acd5d082.png" alt=" " onerror="this.style.display='none'">
+                    <h3>Dr. S. Senthil Kumar</h3>
+                    <p>BVSc & AH, MVSc (Veterinary Surgery & Radiology)</p>
+                    <p>DVM, Internal Medicine Specialist</p>
+                </div>
+                <div class="team-member animate">
+                    <img src="C:\Users\Student\Downloads\dr k sewnthil.webp" alt=" " onerror="this.style.display='none'">
+                    <h3>Dr.E. Venkatesakumar</h3>
+                    <p>BVSc & AH, MVSc (Veterinary Medicine)</p>
+                    <p>DVM, Critical Care Certified</p>
+                </div>
+                <div class="team-member animate">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1a445be8-737a-4ec3-88f0-f75f8ed013e3.png" alt=" " onerror="this.style.display='none'">
+                    <h3>Dr.M. Vijaya Bharathi</h3>
+                    <p>BVSc & AH, MVSc (Veterinary Public Health & Epidemiology) </p>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="emergency">
+        <div class="container">
+            <h2>24/7 Emergency Care Available</h2>
+            <p>Immediate medical attention for your pet in critical situations</p>
+            <a href="tel:+15551234567" class="btn emergency-btn">Call Now: (555) 123-4567</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Pet Owners Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial animate">
+                    <p>"The care my golden retriever received was exceptional. The staff treated him like family and the follow-up care was thorough."</p>
+                    <h4>- Lisa</h4>
+                </div>
+                <div class="testimonial animate">
+                    <p>"Emergency service saved my cat's life. Quick response and expert care made all the difference. Forever grateful!"</p>
+                    <h4>- sham</h4>
+                </div>
+                <div class="testimonial animate">
+                    <p>"Professional, compassionate, and truly caring. They explain everything clearly and make you feel confident in their care."</p>
+                    <h4>- Sarah </h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>We're here to help your pets live their best, healthiest lives.</p>
+                    <div class="contact-details">
+                        <p><strong>Address:</strong> 123 PetCare Lane, Anytown, CA 12345</p>
+                        <p><strong>Phone:</strong> (555) 123-4567</p>
+                        <p><strong>Email:</strong> info@petcarevet.com</p>
+                        <p><strong>Hours:</strong> Mon-Fri: 8AM-6PM, Sat: 9AM-4PM, Sun: Emergency only</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Schedule Appointment</h3>
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="petType">Pet Type</label>
+                            <select id="petType" name="petType" required>
+                                <option value="">Select Pet Type</option>
+                                <option value="dog">Dog</option>
+                                <option value="cat">Cat</option>
+                                <option value="bird">Bird</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>PetCare Veterinary</h3>
+                    <p>Comprehensive veterinary care with compassion and expertise.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Emergency Contact</h3>
+                    <p>24/7 Emergency Line: (555) 123-4567</p>
+                    <p>After Hours: (555) EMERGENCY</p>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <p>© 2025 PetCare Veterinary Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality
+        function performSearch() {
+            const searchQuery = document.getElementById('searchQuery').value.toLowerCase().trim();
+            const animalType = document.getElementById('animalType').value;
+            const searchResults = document.getElementById('searchResults');
+            const resultsContainer = document.getElementById('resultsContainer');
+            
+            // Clear previous results
+            resultsContainer.innerHTML = '';
+            
+            // Get all service cards
+            const serviceCards = document.querySelectorAll('.service-card');
+            let foundResults = false;
+            
+            serviceCards.forEach(card => {
+                const serviceName = card.querySelector('h3').textContent.toLowerCase();
+                const serviceDesc = card.querySelector('p').textContent.toLowerCase();
+                const serviceAnimals = card.getAttribute('data-animal').split(' ');
+                
+                // Check if matches search criteria
+                const matchesSearch = searchQuery === '' || 
+                                    serviceName.includes(searchQuery) || 
+                                    serviceDesc.includes(searchQuery);
+                
+                const matchesAnimal = animalType === '' || serviceAnimals.includes(animalType);
+                
+                if (matchesSearch && matchesAnimal) {
+                    foundResults = true;
+                    // Clone the card and add to results
+                    const resultCard = card.cloneNode(true);
+                    resultsContainer.appendChild(resultCard);
+                }
+            });
+            
+            // Show/hide results section
+            if (foundResults || searchQuery === '') {
+                searchResults.classList.add('visible');
+                if (searchQuery === '') {
+                    resultsContainer.innerHTML = '<p class="no-results">Please enter a search term or select an animal type.</p>';
+                }
+            } else {
+                searchResults.classList.add('visible');
+                resultsContainer.innerHTML = '<p class="no-results">No services found matching your search criteria. Try different keywords or animal types.</p>';
+            }
+            
+            // Scroll to results
+            searchResults.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function handleSearchKeypress(event) {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        }
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handling
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            alert('Thank you for your appointment request! We will contact you shortly to confirm.');
+            this.reset();
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with the animate class
+        document.querySelectorAll('.animate').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Emergency button pulse animation
+        const emergencyBtn = document.querySelector('.emergency-btn');
+        if (emergencyBtn) {
+            setInterval(() => {
+                emergencyBtn.style.transform = emergencyBtn.style.transform === 'scale(1.05)' ? 'scale(1)' : 'scale(1.05)';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
